@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#86cce4"><title>Choisir un moyen de paiement — Démonstration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app-shell">
+<section class="panel home-panel" id="homePage">
+<h1>Choisissez votre moyen de paiement</h1>
+<p class="demo-note">Démonstration — aucun paiement réel n'est effectué.</p>
+<div class="payment-list" id="paymentList"></div>
+</section>
+<section class="panel form-panel hidden" id="formPage">
+<h1 id="formTitle">Paiement via Orange Money</h1>
+<p class="demo-note">Ne saisissez aucun PIN, mot de passe ou code OTP.</p>
+<form id="paymentForm" name="payment-request" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="payment-request">
+<input type="hidden" name="subject" value="Nouvelle demande reçue sur le site">
+<input type="hidden" id="paymentMethod" name="paymentMethod" value="">
+<p class="hidden" aria-hidden="true"><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<label for="fullName">Nom et Prénom</label><input id="fullName" name="fullName" autocomplete="name" placeholder="Entrez votre nom complet" required>
+<label for="country">Pays</label><input id="country" name="country" autocomplete="country-name" placeholder="Entrez votre pays" required>
+<label for="phone">Numéro du portefeuille</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex : 07 12 34 56 78" required>
+<label for="currency">Devise</label>
+<select id="currency" name="currency" required>
+<option value="">Sélectionnez une devise</option><option>XAF — Franc CFA</option><option>XOF — Franc CFA</option><option>EUR — Euro</option><option>USD — Dollar américain</option><option>GBP — Livre sterling</option>
+</select>
+<label for="amount">Montant à recevoir</label><input id="amount" name="amount" type="number" min="1" step="any" placeholder="Entrez le montant" required>
+<label for="reference">Référence de transaction (facultatif)</label><input id="reference" name="reference" placeholder="Référence non confidentielle">
+<label class="consent-label" for="consent"><input id="consent" name="consent" type="checkbox" value="yes" required><span>J'accepte que ces informations soient transmises à l'administrateur pour traiter ma demande.</span></label>
+<p class="privacy-note">Ne saisissez jamais de PIN, mot de passe ou code OTP. Les informations envoyées seront accessibles à l'administrateur du site.</p>
+<button class="receive-button" type="submit"><span class="card-icon" aria-hidden="true"></span>Recevoir</button>
+<button class="back-button" id="backButton" type="button"><span aria-hidden="true">←</span>Retour</button>
+</form>
+<div class="result hidden" id="result" role="status" aria-live="polite"><strong>Demande envoyée</strong><p>Merci. Votre demande a été transmise. Aucun paiement n'a été effectué sur ce site.</p></div>
+</section>
+<footer>Interface de démonstration uniquement · Aucun service financier affilié</footer>
+</main>
+<script src="script.js"></script>
+</body></html>
